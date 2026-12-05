@@ -1,0 +1,590 @@
+﻿/*
+ * The Great CSS Chase — theatrical Tom & Jerry redesign.
+ * All visual rules use the original template hooks; JS selectors stay intact.
+ * The character artwork below is served by Warner Bros. Japan's official site.
+ */
+:root {
+    --tjy-ink: #35261f;
+    --tjy-plum: #67342e;
+    --tjy-red: #9a4938;
+    --tjy-cream: #f6e8c8;
+    --tjy-paper: #f3dfb9;
+    --tjy-shadow: #321f1a;
+    --tjy-wall: #d7bf91;
+    --tjy-wall-light: #ead7ac;
+    --tjy-wood: #97633f;
+    --tjy-wood-dark: #59392c;
+    --tjy-tom: #718896;
+    --tjy-tom-dark: #3c5969;
+    --tjy-jerry: #a75a35;
+    --tjy-cheese: #f0bc3b;
+    --tjy-green: #60774d;
+    --tjy-line: rgba(78, 48, 34, .32);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-height: 100%; }
+
+body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(16px, 3.4vw, 48px);
+    overflow-x: hidden;
+    color: var(--tjy-ink);
+    background-color: var(--tjy-wall);
+    background-image:
+        radial-gradient(ellipse at 13% 4%, rgba(255,247,214,.64), transparent 34%),
+        radial-gradient(ellipse at 84% 17%, rgba(128,73,49,.12), transparent 30%),
+        repeating-linear-gradient(90deg, transparent 0 67px, rgba(123,82,52,.09) 68px 70px, transparent 71px 137px),
+        linear-gradient(to bottom, transparent 0 67%, rgba(70,45,32,.26) 67.1% 67.7%, transparent 67.8%),
+        repeating-linear-gradient(0deg, transparent 0 42px, rgba(65,40,29,.23) 43px 45px, transparent 46px 86px),
+        repeating-linear-gradient(90deg, transparent 0 142px, rgba(65,40,29,.18) 143px 145px, transparent 146px 286px),
+        linear-gradient(to bottom, transparent 0 67%, #a3734c 67%, #754b34 100%);
+    background-attachment: fixed;
+    font-family: "Bookman Old Style", Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+/* Jerry's real official portrait peeks from the little wall opening. */
+body::before {
+    position: fixed;
+    z-index: -1;
+    right: clamp(22px, 5vw, 72px);
+    bottom: 12px;
+    width: 164px;
+    height: 116px;
+    border: 10px solid #79543c;
+    border-bottom: 0;
+    border-radius: 92px 92px 5px 5px;
+    background-color: #251f1d;
+    background-image:
+        url("https://wwws.warnerbros.co.jp/tomandjerry/img/top/visual_chara02.png"),
+        radial-gradient(ellipse at 50% 100%, #251f1d 0 66%, #41302b 67%);
+    background-position: center bottom, center;
+    background-size: 102px auto, auto;
+    background-repeat: no-repeat;
+    box-shadow: 0 0 0 4px rgba(48,31,23,.23), inset 0 8px 14px rgba(255,255,255,.07);
+    content: "";
+    pointer-events: none;
+}
+body::after {
+    position: fixed;
+    z-index: -1;
+    top: 13%;
+    right: 2.5%;
+    width: 90px;
+    height: 90px;
+    opacity: .11;
+    background:
+        radial-gradient(ellipse at 50% 72%, var(--tjy-tom-dark) 0 13%, transparent 14%),
+        radial-gradient(ellipse at 19% 34%, var(--tjy-tom-dark) 0 10%, transparent 11%),
+        radial-gradient(ellipse at 39% 20%, var(--tjy-tom-dark) 0 10%, transparent 11%),
+        radial-gradient(ellipse at 62% 20%, var(--tjy-tom-dark) 0 10%, transparent 11%),
+        radial-gradient(ellipse at 82% 35%, var(--tjy-tom-dark) 0 10%, transparent 11%);
+    transform: rotate(20deg);
+    content: "";
+    pointer-events: none;
+}
+
+/* A title-card plaque takes the place of the missing HTML header. */
+.game-layout {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    grid-template-rows: auto auto auto auto;
+    align-items: start;
+    gap: clamp(20px, 2.4vw, 31px) clamp(22px, 3vw, 40px);
+    width: min(1220px, 100%);
+    margin: 0 auto 28px;
+}
+.game-layout::before {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    min-height: 98px;
+    padding: 16px 190px 16px 190px;
+    border: 5px double #f5e1b5;
+    outline: 2px solid rgba(57,34,27,.42);
+    background-color: #8f4135;
+    background-image:
+        url("https://wwws.warnerbros.co.jp/tomandjerry/img/top/visual_chara01.png"),
+        url("https://wwws.warnerbros.co.jp/tomandjerry/img/logo.png"),
+        radial-gradient(circle at 9% 50%, rgba(255,220,129,.21) 0 2px, transparent 3px),
+        linear-gradient(112deg, #713c34, #ad5742 46%, #77372f);
+    background-position: right 24px bottom, left 21px center, center, center;
+    background-size: 150px 84px, 142px auto, auto, auto;
+    background-repeat: no-repeat;
+    box-shadow: 0 7px 0 rgba(51,34,27,.3), 0 16px 27px rgba(51,34,27,.22), inset 0 0 0 5px rgba(255,236,198,.08);
+    color: #faedce;
+    content: "A CAT-AND-MOUSE CSS ADVENTURE   •   10 SHORTS";
+    font-family: "Cooper Black", "Bookman Old Style", Georgia, serif;
+    font-size: clamp(17px, 2vw, 23px);
+    font-weight: 900;
+    letter-spacing: .055em;
+    line-height: 1.2;
+    text-shadow: 2px 3px 0 #522e29;
+}
+.game-layout::after {
+    position: absolute;
+    z-index: 5;
+    top: 13px;
+    right: -16px;
+    width: 67px;
+    height: 56px;
+    border: 3px solid #ad7724;
+    background:
+        radial-gradient(circle at 60% 32%, #bf8a28 0 4px, transparent 4.8px),
+        radial-gradient(circle at 43% 62%, #bf8a28 0 4px, transparent 4.8px),
+        radial-gradient(circle at 75% 70%, #bf8a28 0 3px, transparent 4px),
+        linear-gradient(140deg, #ffeb9b, #efb934);
+    clip-path: polygon(0 0, 100% 18%, 68% 100%, 18% 73%);
+    content: "";
+    filter: drop-shadow(2px 5px 0 rgba(44,28,20,.3));
+    transform: rotate(9deg);
+    pointer-events: none;
+}
+.game-panel, .level-panel { min-width: 0; }
+.game-panel {
+    grid-column: 1;
+    grid-row: 3 / span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding-top: 6px;
+}
+.level-panel { display: contents; }
+
+/* The level brief becomes the painted theatrical set, not a card. */
+.instructions {
+    position: relative;
+    isolation: isolate;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: clamp(330px, 37vw, 475px);
+    overflow: hidden;
+    margin: 0 7px 4px 2px;
+    padding: clamp(37px, 5vw, 68px) 52% 45px clamp(28px, 5vw, 70px);
+    border: 7px solid #6d4935;
+    border-radius: 3px 8px 2px 6px;
+    outline: 2px solid #deb57a;
+    outline-offset: -5px;
+    background-color: #d7bd8c;
+    background-image:
+        /* Jerry and Tom, layered as a still from a chase. */
+        url("https://wwws.warnerbros.co.jp/tomandjerry/img/top/visual_chara02.png"),
+        url("https://wwws.warnerbros.co.jp/tomandjerry/img/top/visual_chara01.png"),
+        /* warm spotlight, picture rail, wainscoting and oak floor */
+        radial-gradient(ellipse at 78% 32%, rgba(255,241,199,.73), transparent 38%),
+        linear-gradient(to bottom, transparent 0 60%, rgba(75,48,35,.56) 60.2% 61.2%, transparent 61.4%),
+        repeating-linear-gradient(90deg, transparent 0 95px, rgba(93,65,43,.14) 96px 99px, transparent 100px 192px),
+        linear-gradient(to bottom, transparent 0 61%, #996a48 61%, #754b35 100%);
+    background-position:
+        right 25% bottom 13px,
+        right 2% bottom 0,
+        center,
+        center,
+        center,
+        center;
+    background-size:
+        160px auto,
+        min(39vw, 430px) auto,
+        auto,
+        auto,
+        auto,
+        auto;
+    background-repeat: no-repeat;
+    box-shadow: 0 11px 0 #4d3429, 0 24px 36px rgba(45,29,22,.28), inset 0 0 0 8px rgba(246,221,175,.24);
+}
+.instructions::before {
+    position: absolute;
+    z-index: 1;
+    top: 25px;
+    right: clamp(170px, 25vw, 310px);
+    width: 84px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    border: 3px solid #6c3a31;
+    border-radius: 48% 52% 48% 45%;
+    background: #f7e9c5;
+    color: #a84d3a;
+    content: "ZIP!";
+    font: 900 18px/1 "Bookman Old Style", Georgia, serif;
+    text-shadow: 1px 1px #fff;
+    transform: rotate(10deg);
+    box-shadow: 3px 4px 0 rgba(52,34,27,.21);
+}
+.instructions::after {
+    position: absolute;
+    z-index: -1;
+    left: 8%;
+    bottom: 20px;
+    width: 116px;
+    height: 72px;
+    border: 8px solid #724c37;
+    border-bottom: 0;
+    border-radius: 72px 72px 3px 3px;
+    background: radial-gradient(ellipse at 50% 100%, #241f1d 0 66%, #46332b 67%);
+    content: "";
+}
+.instructions h1 {
+    position: relative;
+    z-index: 2;
+    max-width: 660px;
+    margin: 0 0 17px;
+    color: #743b31;
+    font-family: "Cooper Black", "Bookman Old Style", Georgia, serif;
+    font-size: clamp(34px, 5.7vw, 69px);
+    font-weight: 900;
+    letter-spacing: -.045em;
+    line-height: .99;
+    text-shadow: 2px 3px 0 rgba(247,225,185,.72), 4px 6px 0 rgba(88,51,37,.19);
+}
+.instructions p {
+    position: relative;
+    z-index: 2;
+    max-width: 450px;
+    margin: 0;
+    color: #48352c;
+    font-size: clamp(17px, 1.6vw, 21px);
+    font-weight: 700;
+    line-height: 1.45;
+    text-shadow: 0 1px rgba(255,244,217,.75);
+}
+
+/* The actual playable board is staged as a framed patch of cartoon floor. */
+.board {
+    position: relative;
+    display: grid;
+    flex: 0 0 min(100%, 420px);
+    width: min(420px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+    overflow: hidden;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    border: 13px solid #704a34;
+    border-radius: 3px 7px 4px 5px;
+    outline: 3px solid #d8ad72;
+    outline-offset: -5px;
+    background-color: #a7774e;
+    background-image:
+        linear-gradient(to right, rgba(58,39,29,.31) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(58,39,29,.31) 1px, transparent 1px),
+        repeating-linear-gradient(0deg, rgba(255,227,184,.1) 0 3px, transparent 4px 21px),
+        linear-gradient(132deg, #c28e5d, #986440);
+    background-size: 20% 20%, 20% 20%, auto, auto;
+    box-shadow: 0 8px 0 #4e352a, 0 17px 28px rgba(44,29,21,.29), inset 0 0 0 3px rgba(255,227,185,.33);
+    transform: rotate(-.4deg);
+}
+.board::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,239,199,.2) 0 1px, transparent 2px);
+    background-size: 24px 24px;
+    content: "";
+    pointer-events: none;
+}
+.ship, .target {
+    position: relative;
+    z-index: 1;
+    width: min(48px, 75%);
+    height: auto;
+    aspect-ratio: 1;
+    justify-self: center;
+    align-self: center;
+    transition: transform .18s ease, filter .18s ease;
+}
+/* Tom's paw-print trail is the draggable-looking start marker. */
+.ship {
+    border: 0;
+    border-radius: 0;
+    background:
+        radial-gradient(ellipse at 50% 68%, #d8d8ca 0 18%, transparent 19%),
+        radial-gradient(ellipse at 19% 35%, #d8d8ca 0 12%, transparent 13%),
+        radial-gradient(ellipse at 39% 21%, #d8d8ca 0 12%, transparent 13%),
+        radial-gradient(ellipse at 62% 21%, #d8d8ca 0 12%, transparent 13%),
+        radial-gradient(ellipse at 82% 36%, #d8d8ca 0 12%, transparent 13%);
+    filter: drop-shadow(0 4px 2px rgba(39,50,53,.35));
+    transform: rotate(-16deg);
+}
+.ship::before {
+    position: absolute;
+    left: 1px;
+    bottom: 4px;
+    width: 10px;
+    height: 4px;
+    border-bottom: 2px solid rgba(62,91,106,.65);
+    border-radius: 50%;
+    content: "";
+    box-shadow: 13px 3px 0 -1px rgba(62,91,106,.55), 27px 0 0 -1px rgba(62,91,106,.5);
+}
+.ship::after { content: none; }
+.target {
+    border: 2px solid #a97322;
+    border-radius: 4px 9px 6px 5px;
+    background:
+        radial-gradient(circle at 64% 30%, #bf8524 0 3px, transparent 3.8px),
+        radial-gradient(circle at 47% 57%, #bf8524 0 4px, transparent 4.8px),
+        radial-gradient(circle at 74% 72%, #bf8524 0 2px, transparent 2.8px),
+        linear-gradient(145deg, #ffec97, #efbb3f 72%, #d7992b);
+    clip-path: polygon(0 8%, 100% 25%, 73% 100%, 16% 77%);
+    filter: drop-shadow(0 4px 2px rgba(67,43,22,.27));
+    animation: cheese-scoot 2.7s ease-in-out infinite;
+}
+.target::after { position: absolute; inset: 0; border: 2px solid rgba(255,246,196,.7); content: ""; }
+.formation { position: absolute; inset: 0; display: block; padding: 12px; }
+.cube {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #a57932;
+    border-radius: 3px 7px 3px 6px;
+    background:
+        radial-gradient(circle at 68% 34%, #c28a2d 0 3px, transparent 4px),
+        radial-gradient(circle at 39% 66%, #c28a2d 0 4px, transparent 5px),
+        linear-gradient(145deg, #ffeb91, #edbd47 72%, #d7a03a);
+    box-shadow: 0 4px 0 #94672e, 0 7px 11px rgba(68,45,28,.23), inset 0 2px 0 rgba(255,255,255,.45);
+    transition: transform .18s ease;
+}
+.cube:hover { transform: translateY(-4px) rotate(3deg); }
+
+/* Mission list becomes an episode board, with scuffed paper tabs. */
+.progress-panel {
+    width: min(100%, 470px);
+    max-width: none;
+    padding: 23px 21px 22px;
+    border: 4px solid #6d4935;
+    border-radius: 2px 8px 3px 7px;
+    outline: 1px dashed #e5c48f;
+    outline-offset: -8px;
+    background:
+        radial-gradient(circle at 92% 13%, rgba(153,70,53,.12) 0 2px, transparent 3px),
+        linear-gradient(140deg, #f8e9c8, #e7d0a6);
+    box-shadow: 0 7px 0 #4e3429, 0 15px 22px rgba(45,30,22,.23);
+    transform: rotate(.3deg);
+}
+.progress-panel::before {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 46px;
+    height: 18px;
+    border: 1px solid rgba(139,96,48,.5);
+    background: rgba(250,219,147,.75);
+    content: "";
+    transform: translateX(-50%) rotate(-2deg);
+}
+.progress-panel h2, .editor-panel h2, .skill-card h2 {
+    margin: 0 0 9px;
+    color: #623c2e;
+    font-family: "Cooper Black", "Bookman Old Style", Georgia, serif;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -.02em;
+}
+.progress-panel h2::before { content: "EPISODES  /  "; color: #765144; font-size: .72em; letter-spacing: .1em; }
+#progress-text {
+    display: inline-flex;
+    margin: 0 0 14px;
+    padding: 4px 10px;
+    border: 1px solid #a8865d;
+    background: #f7edda;
+    color: #5d4634;
+    font-size: 13px;
+    font-weight: 800;
+}
+.level-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.level-list button {
+    width: 100%;
+    min-height: 45px;
+    padding: 9px 10px;
+    border: 2px solid #a7855c;
+    border-radius: 3px 8px 2px 6px;
+    background: #f7e8c6;
+    color: #604632;
+    font: 700 13px/1.35 "Bookman Old Style", Georgia, serif;
+    text-align: left;
+    box-shadow: 0 3px 0 rgba(87,56,36,.18);
+    cursor: pointer;
+    transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+}
+.level-list li:nth-child(3n + 2) button { border-radius: 8px 2px 7px 3px; transform: rotate(.35deg); }
+.level-list li:nth-child(3n) button { background: #eee0bd; }
+.level-list button:hover:not(:disabled) { transform: translateY(-2px) rotate(-.6deg); background: #fff0c9; box-shadow: 0 5px 0 rgba(87,56,36,.2); }
+.level-list button.current { border-color: #435e6b; background: #d6ded8; color: #314954; box-shadow: inset 0 0 0 2px rgba(67,94,107,.13), 0 3px 0 rgba(54,78,87,.22); }
+.level-list button.completed { border-color: #627b4d; background: #e4e9c9; color: #43563b; }
+.level-list button.current, .level-list button.completed { position: relative; padding-right: 44px; }
+.level-list button.current::after, .level-list button.completed::after {
+    position: absolute;
+    right: 4px;
+    bottom: 3px;
+    width: 37px;
+    height: 36px;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-size: contain;
+    content: "";
+    pointer-events: none;
+}
+.level-list button.current::after { background-image: url("https://wwws.warnerbros.co.jp/tomandjerry/img/top/visual_chara01.png"); }
+.level-list button.completed::after { background-image: url("https://wwws.warnerbros.co.jp/tomandjerry/img/top/visual_chara02.png"); }
+.level-list button:disabled { border-color: #c7b89f; background: #e6ddcd; color: #948471; cursor: not-allowed; opacity: .86; }
+
+/* Workshop: a real code surface inset into a little oak workbench. */
+.editor-panel {
+    grid-column: 2;
+    grid-row: 3;
+    position: relative;
+    overflow: hidden;
+    padding: 22px clamp(20px, 2.6vw, 30px) 25px;
+    border: 5px solid #684733;
+    border-radius: 4px 10px 3px 8px;
+    background:
+        repeating-linear-gradient(0deg, rgba(255,225,183,.08) 0 2px, transparent 3px 13px),
+        linear-gradient(135deg, #9e704b, #724c36);
+    box-shadow: 0 8px 0 #4c3328, 0 17px 27px rgba(45,29,22,.24), inset 0 0 0 2px rgba(248,214,165,.3);
+    transform: rotate(.2deg);
+}
+.editor-panel::before {
+    display: block;
+    margin: -4px -2px 14px;
+    padding: 6px 8px 8px;
+    border-bottom: 2px dotted rgba(255,231,189,.62);
+    color: #ffe8c0;
+    content: "JERRY'S WORKSHOP   •   CSS TEST KITCHEN";
+    font: 800 11px/1.2 "Bookman Old Style", Georgia, serif;
+    letter-spacing: .12em;
+    text-align: center;
+    text-shadow: 1px 2px #553829;
+}
+.editor-panel h2 { margin: 0 0 12px; color: #fff1d4; font-size: 22px; text-shadow: 1px 2px #54392a; }
+.editor-panel h2::before { content: "CSS /"; margin-right: 4px; color: #ffdc79; font: 900 13px/1 Consolas, monospace; }
+#code-editor {
+    display: block;
+    width: 100%;
+    min-height: 225px;
+    padding: 18px;
+    border: 3px solid #302b28;
+    border-radius: 3px 7px 3px 6px;
+    outline: 1px solid rgba(255,231,191,.5);
+    outline-offset: -7px;
+    background:
+        radial-gradient(circle at 10% 14%, rgba(255,255,255,.045) 0 1px, transparent 2px),
+        linear-gradient(145deg, #252a29, #343a37);
+    background-size: 14px 14px, auto;
+    color: #f8e9c4;
+    caret-color: #ffdd7f;
+    font: 15px/1.75 "Cascadia Code", Consolas, "Courier New", monospace;
+    tab-size: 4;
+    box-shadow: inset 0 4px 11px rgba(0,0,0,.38), 0 4px 0 #4e3529;
+    resize: vertical;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+#code-editor:focus { border-color: #f0ca6a; outline-color: rgba(255,231,160,.8); box-shadow: 0 0 0 4px rgba(255,220,125,.18), inset 0 4px 11px rgba(0,0,0,.38), 0 4px 0 #4e3529; }
+.editor-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+.editor-buttons button {
+    min-height: 45px;
+    padding: 9px 15px;
+    border: 2px solid #493329;
+    border-radius: 4px 9px 3px 7px;
+    background: linear-gradient(#8296a0, #526e7b);
+    color: #fff5e1;
+    font: 800 14px/1.25 "Bookman Old Style", Georgia, serif;
+    text-shadow: 1px 1px rgba(34,45,50,.65);
+    box-shadow: 0 4px 0 #39494d, 0 7px 11px rgba(41,29,22,.2), inset 0 1px rgba(255,255,255,.35);
+    cursor: pointer;
+    transition: transform .14s ease, filter .14s ease, box-shadow .14s ease;
+}
+.editor-buttons button:hover { transform: translateY(-3px) rotate(-.7deg); filter: brightness(1.08); box-shadow: 0 6px 0 #39494d, 0 10px 12px rgba(41,29,22,.24); }
+.editor-buttons button:active { transform: translateY(2px); box-shadow: 0 2px 0 #39494d; }
+#apply-button { background: linear-gradient(#8296a0, #526e7b); }
+#check-button { border-color: #805224; background: linear-gradient(#ffe48a, #e2ad37); color: #5d3d24; text-shadow: 0 1px rgba(255,255,255,.6); box-shadow: 0 4px 0 #97672c, 0 7px 11px rgba(41,29,22,.2), inset 0 1px rgba(255,255,255,.5); }
+#check-button:hover { box-shadow: 0 6px 0 #97672c, 0 10px 12px rgba(41,29,22,.24); }
+#hint-button { border-color: #704333; background: linear-gradient(#c27558, #984936); color: #fff1dc; box-shadow: 0 4px 0 #703a30, 0 7px 11px rgba(41,29,22,.2), inset 0 1px rgba(255,255,255,.3); }
+#hint-button:hover { box-shadow: 0 6px 0 #703a30, 0 10px 12px rgba(41,29,22,.24); }
+.editor-buttons button:focus-visible, .level-list button:focus-visible { outline: 3px solid #f5d376; outline-offset: 3px; }
+
+/* Hints and status are dialogue balloons in the chase. */
+.hint-text, #feedback { position: relative; border-radius: 15px 15px 13px 4px; }
+.hint-text { margin: 16px 0 0; padding: 13px 16px; border: 2px solid #8c653a; background: #fff0c8; color: #66482e; box-shadow: 0 4px 0 rgba(65,44,29,.18); }
+.hint-text::before { position: absolute; top: -11px; left: 27px; width: 17px; height: 17px; border-top: 2px solid #8c653a; border-left: 2px solid #8c653a; background: #fff0c8; content: ""; transform: rotate(45deg); }
+.hint-text[hidden] { display: none; }
+#feedback { min-height: 48px; margin: 15px 0 0; padding: 11px 15px 11px 43px; border: 2px solid #627d81; background: #dce6dc; color: #3f5c59; font-size: 14px; font-weight: 800; box-shadow: 0 4px 0 rgba(49,72,68,.2); }
+#feedback::before { position: absolute; top: 8px; left: 13px; color: #a64e3b; content: "★"; font-size: 21px; text-shadow: 1px 1px #f5d178; }
+
+.skill-card {
+    grid-column: 2;
+    grid-row: 4;
+    position: relative;
+    margin: 0 4px 4px 0;
+    padding: 19px 22px;
+    border: 3px dashed #866748;
+    border-radius: 3px 11px 2px 8px;
+    background: linear-gradient(135deg, #f5e8c9, #e1dfc7);
+    box-shadow: 0 6px 0 rgba(66,48,35,.19), 0 12px 19px rgba(45,29,22,.16);
+    transform: rotate(-.3deg);
+}
+.skill-card::before { position: absolute; top: -10px; right: 29px; width: 19px; height: 19px; border: 2px solid #70473b; border-radius: 50%; background: #d7a653; content: ""; }
+.skill-card h2 { color: #506b70; font-size: 19px; }
+.skill-card h2::before { content: "LESSON  /  "; color: #a05d39; font-size: .72em; letter-spacing: .1em; }
+.skill-card p { margin: 0; color: #5e5144; }
+
+@keyframes cheese-scoot {
+    0%, 100% { transform: rotate(0) translateY(0); }
+    42% { transform: rotate(-4deg) translateY(-2px); }
+    74% { transform: rotate(3deg) translateY(1px); }
+}
+
+@media (max-width: 850px) {
+    body { padding: 20px; }
+    body::before { right: 12px; width: 125px; height: 90px; background-size: 76px auto, auto; }
+    .game-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto auto; gap: 19px; }
+    .game-layout::before { min-height: 84px; grid-column: 1; padding-right: 145px; padding-left: 155px; font-size: clamp(15px, 3vw, 21px); }
+    .instructions { grid-column: 1; grid-row: 2; min-height: 350px; padding-right: 45%; }
+    .game-panel { grid-column: 1; grid-row: 3; display: grid; grid-template-columns: minmax(240px, .85fr) minmax(260px, 1fr); align-items: center; gap: 20px; }
+    .board { flex: initial; width: min(100%, 380px); }
+    .progress-panel { width: 100%; }
+    .editor-panel { grid-column: 1; grid-row: 4; }
+    .skill-card { grid-column: 1; grid-row: 5; }
+}
+@media (max-width: 560px) {
+    body { padding: 13px; }
+    body::before { right: -34px; bottom: 5px; opacity: .72; }
+    .game-layout { gap: 16px; }
+    .game-layout::before { min-height: 75px; padding: 10px 91px; border-width: 3px; content: "CSS CHASE"; font-size: 15px; letter-spacing: .025em; background-position: right 2px bottom, left 6px center, center, center; background-size: 66px 57px, 73px auto, auto, auto; }
+    .game-layout::after { top: 1px; right: -8px; width: 48px; height: 41px; }
+    .instructions { min-height: 440px; padding: 27px 22px 230px; border-width: 5px; }
+    .instructions h1 { max-width: 100%; font-size: clamp(32px, 10vw, 46px); }
+    .instructions p { max-width: 100%; font-size: 16px; }
+    .instructions::before { top: auto; right: 18px; bottom: 178px; width: 58px; height: 45px; font-size: 14px; }
+    .instructions::after { left: 22px; bottom: 16px; width: 82px; height: 53px; border-width: 6px; }
+    .instructions { background-position: right 24% bottom 3px, right 0 bottom 0, center, center, center, center; background-size: 118px auto, 195px auto, auto, auto, auto, auto; }
+    .game-panel { grid-template-columns: minmax(0,1fr); justify-items: center; gap: 20px; }
+    .board { width: min(100%, 380px); }
+    .progress-panel { width: min(100%, 440px); padding: 20px 17px; }
+    .level-list { gap: 7px; }
+    .level-list button { min-height: 42px; padding: 7px; font-size: 11px; }
+    .editor-panel { padding: 19px 16px 21px; }
+    .editor-panel::before { font-size: 9px; letter-spacing: .08em; }
+    #code-editor { min-height: 190px; padding: 14px; font-size: 13px; }
+    .editor-buttons { display: grid; grid-template-columns: 1fr 1fr; }
+    #check-button { grid-column: 1 / -1; grid-row: 1; }
+    .editor-buttons button { width: 100%; padding-inline: 8px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

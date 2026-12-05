@@ -1,0 +1,67 @@
+# CSS Space Game — Project Notes
+
+This project is a browser game for learning CSS. Players edit CSS, apply it to
+the board, and complete challenges using Grid, Flexbox, selectors, colors,
+spacing, alignment, and transforms. The Spring Boot application serves the
+Thymeleaf page and static game files.
+
+## Current game structure
+
+The game has 20 ordered levels. Levels 1–10 are the original challenges;
+Levels 11–20 extend the same level object format and check-function system.
+
+| Level | Challenge | Main skill |
+| --- | --- | --- |
+| 1 | First Flight | Grid row and column placement |
+| 2 | Satellite Pair | Flexbox row layout |
+| 3 | Three in a Row | Grid columns |
+| 4 | Vertical Formation | Flexbox direction |
+| 5 | Center the Formation | Flexbox alignment |
+| 6 | Color Signals | Per-element colors |
+| 7 | Build a Square | Two-dimensional Grid |
+| 8 | Triangle Formation | Explicit Grid placement and spanning |
+| 9 | Spread the Team | `justify-content` distribution |
+| 10 | Final Docking | Grid gaps and alignment |
+| 11 | Orbit Lanes | Grid item alignment |
+| 12 | Cargo Carousel | Flex wrapping and line distribution |
+| 13 | Flight Order | Flexbox `order` |
+| 14 | Reverse Thrusters | Reverse direction, gap, and alignment |
+| 15 | Vertical Cargo Grid | Column auto-flow and independent gaps |
+| 16 | Comet Spin | Transform and opacity |
+| 17 | Docking Bridge | Grid item spanning |
+| 18 | Starboard Showcase | Flexbox gap and distribution |
+| 19 | Nebula Badges | `:nth-child()` and border radius |
+| 20 | Cosmic Command | Combined Grid layout, spanning, gaps, and alignment |
+
+## Changed files
+
+- `src/main/resources/static/game.js`: appended the ten new level definitions;
+  level navigation, progress bounds, and completion counts use the level array.
+- `src/main/resources/templates/index.html`: updated the initial progress
+  label to 20 levels.
+- `meni oxu`: project overview and complete level list (renamed from
+  `README.md`).
+- `CHANGES.txt`: concise change log and verification notes.
+
+No theme CSS or Java backend files were changed for the level expansion.
+
+## Verification
+
+- `node --check src/main/resources/static/game.js` passed.
+- A Node runtime simulation loaded all 20 level objects, checked their
+  required fields, advanced through all levels, and verified the final
+  completion message and saved progress.
+- The Maven test suite could not run in this environment: the Maven wrapper
+  was denied permission to create its configured Maven cache directory, and
+  no local `mvn` executable was available.
+
+## Run locally
+
+Open the project in IntelliJ IDEA and run `CssSimpleGameApplication`, or use
+the Maven wrapper in PowerShell:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Then open <http://localhost:8081>.
