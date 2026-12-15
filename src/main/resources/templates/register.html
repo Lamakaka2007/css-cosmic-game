@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account — CSSBOX</title>
+    <link rel="stylesheet" href="/lobby.css">
+</head>
+<body class="lobby-page auth-page">
+<header class="lobby-header"><a class="brand" href="/">CSS<span>BOX</span></a><a href="/">Back to lobby</a></header>
+<main class="auth-card">
+    <p class="eyebrow">Join the class leaderboard</p>
+    <h1>Create account</h1>
+    <p class="auth-intro">Choose a username and password. No email or real name needed.</p>
+    <p class="form-message error-message" th:if="${registrationError}" th:text="${registrationError}"></p>
+    <form th:action="@{/register}" method="post" class="auth-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="20"
+               pattern="[A-Za-z0-9_]+" th:value="${submittedUsername}">
+        <small>3–20 English letters, numbers, or underscores.</small>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72">
+        <small>Use a password you do not use for another account.</small>
+        <button class="button auth-submit" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already registered? <a href="/login">Log in</a></p>
+</main>
+</body>
+</html>

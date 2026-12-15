@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSSBOX — Lobby</title>
+    <link rel="stylesheet" href="/lobby.css">
+</head>
+<body class="lobby-page">
+<header class="lobby-header">
+    <a class="brand" href="/">CSS<span>BOX</span></a>
+    <nav class="account-nav" aria-label="Account">
+        <span class="welcome" th:if="${username != null}" th:text="'Hi, ' + ${username}">Hi, player</span>
+        <a th:if="${username == null}" href="/login">Log in</a>
+        <a th:if="${username == null}" class="button button-small" href="/register">Create account</a>
+        <form th:if="${username != null}" th:action="@{/logout}" method="post">
+            <button class="text-button" type="submit">Log out</button>
+        </form>
+    </nav>
+</header>
+
+<main class="lobby-layout">
+    <section class="welcome-card">
+        <p class="eyebrow">A CSS puzzle adventure</p>
+        <h1>Ready for<br><span>your next level?</span></h1>
+        <p class="welcome-copy">Solve bite-sized CSS challenges, earn stars, and climb the class leaderboard.</p>
+        <a class="button play-button" href="/game" th:text="${username != null ? 'Continue playing' : 'Play as a guest'}">Play as a guest</a>
+        <p class="guest-note" th:if="${username == null}">Create an account to save stars to the leaderboard.</p>
+        <div class="feature-pills"><span>20 levels</span><span>CSS Grid</span><span>Flexbox</span></div>
+    </section>
+
+    <section class="leaderboard-card" aria-labelledby="leaderboard-title">
+        <div class="leaderboard-heading">
+            <div>
+                <p class="eyebrow">Class ranking</p>
+                <h2 id="leaderboard-title">Leaderboard</h2>
+            </div>
+            <span class="trophy" aria-hidden="true">★</span>
+        </div>
+        <p class="ranking-rule">Earn up to 3 stars on each official level. Your best result counts.</p>
+        <ol class="leaderboard-list" th:if="${!leaderboard.isEmpty()}">
+            <li th:each="row : ${leaderboard}"
+                th:classappend="${username != null and username.equals(row.username())} ? ' my-row' : ''">
+                <span class="rank-number" th:text="${row.rank()}">1</span>
+                <span class="rank-name" th:text="${row.username()}">player</span>
+                <span class="rank-levels" th:text="${row.completedLevels() + ' levels'}">0 levels</span>
+                <strong class="rank-score"><span aria-hidden="true">★</span> <span th:text="${row.stars()}">0</span></strong>
+            </li>
+        </ol>
+        <div class="leaderboard-empty" th:if="${leaderboard.isEmpty()}">
+            <span aria-hidden="true">🏁</span>
+            <p>No scores yet.<br>Be the first to complete a level!</p>
+        </div>
+        <p class="leaderboard-footnote" th:if="${username != null}">Your best score per level counts toward your total.</p>
+    </section>
+</main>
+</body>
+</html>

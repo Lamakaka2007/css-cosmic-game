@@ -1,4 +1,4 @@
-﻿/*
+ /*
  * The Great CSS Chase — theatrical Tom & Jerry redesign.
  * All visual rules use the original template hooks; JS selectors stay intact.
  * The character artwork below is served by Warner Bros. Japan's official site.
@@ -121,7 +121,7 @@ body::after {
     background-repeat: no-repeat;
     box-shadow: 0 7px 0 rgba(51,34,27,.3), 0 16px 27px rgba(51,34,27,.22), inset 0 0 0 5px rgba(255,236,198,.08);
     color: #faedce;
-    content: "A CAT-AND-MOUSE CSS ADVENTURE   •   10 SHORTS";
+    content: "CSSBOX   •   A CAT-AND-MOUSE CSS ADVENTURE";
     font-family: "Cooper Black", "Bookman Old Style", Georgia, serif;
     font-size: clamp(17px, 2vw, 23px);
     font-weight: 900;
@@ -565,7 +565,7 @@ body::after {
     body { padding: 13px; }
     body::before { right: -34px; bottom: 5px; opacity: .72; }
     .game-layout { gap: 16px; }
-    .game-layout::before { min-height: 75px; padding: 10px 91px; border-width: 3px; content: "CSS CHASE"; font-size: 15px; letter-spacing: .025em; background-position: right 2px bottom, left 6px center, center, center; background-size: 66px 57px, 73px auto, auto, auto; }
+    .game-layout::before { min-height: 75px; padding: 10px 91px; border-width: 3px; content: "CSSBOX"; font-size: 15px; letter-spacing: .025em; background-position: right 2px bottom, left 6px center, center, center; background-size: 66px 57px, 73px auto, auto, auto; }
     .game-layout::after { top: 1px; right: -8px; width: 48px; height: 41px; }
     .instructions { min-height: 440px; padding: 27px 22px 230px; border-width: 5px; }
     .instructions h1 { max-width: 100%; font-size: clamp(32px, 10vw, 46px); }

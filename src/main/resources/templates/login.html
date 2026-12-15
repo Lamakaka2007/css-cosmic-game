@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in — CSSBOX</title>
+    <link rel="stylesheet" href="/lobby.css">
+</head>
+<body class="lobby-page auth-page">
+<header class="lobby-header"><a class="brand" href="/">CSS<span>BOX</span></a><a href="/">Back to lobby</a></header>
+<main class="auth-card">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Log in</h1>
+    <p class="auth-intro">Sign in to save your stars and appear on the leaderboard.</p>
+    <p class="form-message error-message" th:if="${param.error}">Username or password is incorrect.</p>
+    <p class="form-message success-message" th:if="${registered}">Account created. You can log in now.</p>
+    <form th:action="@{/login}" method="post" class="auth-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="20">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button auth-submit" type="submit">Log in</button>
+    </form>
+    <p class="auth-switch">New here? <a href="/register">Create an account</a></p>
+</main>
+</body>
+</html>
