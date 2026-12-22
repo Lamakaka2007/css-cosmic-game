@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Online lobby for the static Vercel version (no Java server).
+     The full version with accounts uses src/main/resources/templates/home.html. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSSBOX — Learn CSS by playing</title>
+    <meta name="description" content="A CSS puzzle game: write real CSS to clear 20 levels of Flexbox and Grid.">
+    <link rel="stylesheet" href="/lobby.css">
+</head>
+<body class="lobby-page">
+<header class="lobby-header">
+    <a class="brand" href="/">CSS<span>BOX</span></a>
+    <nav class="account-nav" aria-label="Links">
+        <a href="https://github.com/Lamakaka2007/css-cosmic-game">GitHub</a>
+    </nav>
+</header>
+
+<main class="lobby-layout">
+    <section class="welcome-card">
+        <p class="eyebrow">A CSS puzzle adventure</p>
+        <h1>Ready for<br><span>your next level?</span></h1>
+        <p class="welcome-copy">Solve bite-sized CSS challenges by writing real code, right in your browser.</p>
+        <a class="button play-button" id="play-link" href="/game">Play now</a>
+        <p class="guest-note">No account needed. Progress is saved in this browser.</p>
+        <div class="feature-pills"><span>20 levels</span><span>CSS Grid</span><span>Flexbox</span></div>
+    </section>
+
+    <section class="leaderboard-card" aria-labelledby="progress-title">
+        <div class="leaderboard-heading">
+            <div>
+                <p class="eyebrow">This browser</p>
+                <h2 id="progress-title">Your progress</h2>
+            </div>
+            <span class="trophy" aria-hidden="true">★</span>
+        </div>
+        <div class="leaderboard-empty">
+            <span aria-hidden="true">🏁</span>
+            <p id="progress-summary">No levels completed yet.<br>Start with level 1!</p>
+        </div>
+    </section>
+</main>
+<script>
+    try {
+        // Same key as game.js uses for a guest player
+        const saved = JSON.parse(localStorage.getItem("css-space-game-progress:guest"));
+        const done = new Set(saved?.completedLevels).size;
+        if (done > 0) {
+            document.querySelector("#progress-summary").textContent = `${done} of 20 levels completed`;
+            document.querySelector("#play-link").textContent = "Continue playing";
+        }
+    } catch (error) {
+        console.warn("Could not read saved progress.", error);
+    }
+</script>
+</body>
+</html>

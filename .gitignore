@@ -4,3 +4,4 @@
 *.iml
 *.mv.db
 *.trace.db
+/public/

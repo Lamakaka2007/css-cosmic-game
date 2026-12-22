@@ -354,6 +354,10 @@ body::after {
     transition: transform .18s ease;
 }
 .cube:hover { transform: translateY(-4px) rotate(3deg); }
+/* Level 6 paints cubes with background-color, so the cheese gradient must not cover it. */
+body[data-level="6"] .cube { background-image: none; }
+/* Level 16 checks the final transform right away, so it must not be animated. */
+body[data-level="16"] .cube { transition: none; }
 
 /* Mission list becomes an episode board, with scuffed paper tabs. */
 .progress-panel {

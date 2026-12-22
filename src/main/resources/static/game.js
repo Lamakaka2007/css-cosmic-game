@@ -77,7 +77,7 @@ const levels = [
             count: 3,
             code: ".cube:nth-child(1) { background-color: black; }\n.cube:nth-child(2) { background-color: black; }\n.cube:nth-child(3) { background-color: black; }",
             check: () =>
-                getComputedStyle(cubes[0]).backgroundColor === "rgb(77, 163, 255)" &&
+                ["rgb(0, 0, 255)", "rgb(77, 163, 255)"].includes(getComputedStyle(cubes[0]).backgroundColor) &&
                 getComputedStyle(cubes[1]).backgroundColor === "rgb(255, 255, 0)" &&
                 getComputedStyle(cubes[2]).backgroundColor === "rgb(255, 0, 0)"
         },
@@ -164,7 +164,7 @@ const levels = [
             title: "Level 12: Cheese Delivery",
             instruction: "Wrap the cubes into short rows and spread the rows apart vertically.",
             skill: "Wrap Flexbox items and distribute wrapped lines.",
-            hint: "Set flex-wrap to wrap and use align-content: space-between.",
+            hint: "Set flex-wrap to wrap, max-width to 140px, and use align-content: space-between.",
             count: 4,
             code: ".formation { display: flex; flex-wrap: nowrap; align-content: flex-start; max-width: 296px; }",
             check: () => {
@@ -269,7 +269,7 @@ const levels = [
             title: "Level 19: Cheese Corners",
             instruction: "Give each cube a different corner shape: round, cut, pill, and ticket.",
             skill: "Target individual elements with structural pseudo-classes.",
-            hint: "Use :nth-child() to assign four different border-radius values.",
+            hint: "In order, set border-radius to 50%, 0, 24px, and 0 16px.",
             count: 4,
             code: ".cube:nth-child(1) { border-radius: 0; }\n.cube:nth-child(2) { border-radius: 0; }\n.cube:nth-child(3) { border-radius: 0; }\n.cube:nth-child(4) { border-radius: 0; }",
             check: () => getComputedStyle(cubes[0]).borderRadius === "50%" &&
@@ -498,7 +498,8 @@ document.querySelector("#check-button").addEventListener("click", async () => {
                 ? "Level complete, but the leaderboard score could not be saved. Next level unlocked."
                 : savedStars !== null
                     ? `Level complete! ${savedStars} stars saved. Next level unlocked.`
-                    : "Level complete! Log in to save a leaderboard score. Next level unlocked.";
+                    : document.body.dataset.guestMessage ||
+                      "Level complete! Log in to save a leaderboard score. Next level unlocked.";
         } else {
             feedback.textContent = scoreSaveFailed
                 ? `Mission complete! You finished all ${levels.length} levels, but the last score was not saved.`

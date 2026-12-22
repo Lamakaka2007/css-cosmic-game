@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Static version of src/main/resources/templates/index.html for Vercel. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSSBOX — Tom and Jerry CSS Game</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/tom-and-jerry-theme1.css">
+    <link rel="stylesheet" href="/lobby.css">
+</head>
+<body data-guest-message="Level complete! Next level unlocked.">
+<header class="game-topbar">
+    <a href="/" class="back-to-lobby">← Lobby</a>
+</header>
+<main class="game-layout">
+    <section class="game-panel" aria-label="Game board">
+        <div class="board">
+            <div class="ship"></div>
+            <div class="target" data-column="5" data-row="5">
+            </div>
+
+            <div class="formation">
+                <div class="cube"></div>
+                <div class="cube"></div>
+                <div class="cube"></div>
+                <div class="cube"></div>
+            </div>
+        </div>
+        <nav class="progress-panel" aria-label="Level progress">
+            <h2>Mission progress</h2>
+            <p id="progress-text">Completed: 0 / 20</p>
+            <ol id="level-list" class="level-list"></ol>
+        </nav>
+    </section>
+
+    <section class="level-panel">
+        <div class="instructions">
+            <h1>Level 1: Jerry's Great Escape</h1>
+            <p>Level instructions appear here.</p>
+        </div>
+
+        <div class="editor-panel">
+            <h2>Your CSS</h2>
+            <textarea id="code-editor" rows="7"
+                      spellcheck="false">.ship {
+    grid-column: 1;
+    grid-row: 1;
+}</textarea>
+
+            <div class="editor-buttons">
+                <button id="apply-button" type="button">Apply CSS</button>
+                <button id="check-button" type="button">Check level</button>
+                <button id="hint-button" type="button">Show hint</button>
+            </div>
+            <p id="hint-text" class="hint-text" role="status" hidden></p>
+
+            <p id="feedback" role="status">
+                Change the CSS to reach the target.
+            </p>
+
+        </div>
+        <aside class="skill-card">
+            <h2>What you learn</h2>
+            <p id="skill-text"></p>
+        </aside>
+    </section>
+</main>
+
+<script src="/game.js"></script>
+</body>
+</html>
